@@ -1,0 +1,31 @@
+/* Loading screen and error notices shown around the game client. */
+.track-loading,.track-failed{z-index:400;color:#eef1f3;background:#000;font-family:Barlow,Arial,sans-serif;position:fixed;inset:0}
+.track-failed{text-align:center;place-content:center;gap:1rem;display:grid}
+.track-failed button{border:1px solid #6f7781;padding:.5rem 1rem}
+.track-loading-photo{filter:saturate(.5)brightness(.5)sepia(.3)hue-rotate(-30deg);opacity:.85;background-position:50% 48%;background-size:cover;position:absolute;inset:0}
+.track-loading:after{content:"";pointer-events:none;background:linear-gradient(#0000 25%,#000d 79%,#000 92%),linear-gradient(115deg,#000000a6,#0000 64%);position:absolute;inset:0}
+.track-loading-brand,.track-loading-bottom{z-index:1;left:max(5vw,env(safe-area-inset-left));right:max(5vw,env(safe-area-inset-right));position:absolute}
+.track-loading-brand{top:max(6vh,env(safe-area-inset-top));letter-spacing:.1em;font:400 clamp(1.25rem,2.8vw,2.25rem)/.88 Bebas Neue,sans-serif}
+.track-loading-brand span{color:#ff5a52;letter-spacing:.19em;margin-top:.28em;font-size:.58em;display:block}
+.track-loading-bottom{bottom:max(64px,calc(env(safe-area-inset-bottom) + 48px),8vh);gap:.8rem;display:grid}
+.track-loading-caption,.track-loading-foot{justify-content:space-between;align-items:end;gap:1rem;display:flex}
+.track-loading-caption p,.track-loading-foot aside span{letter-spacing:.2em;color:#e10600;margin:0 0 .4rem;font-size:.7rem;font-weight:700}
+.track-loading-caption h1{letter-spacing:.035em;margin:0;font:400 clamp(1.75rem,6vw,5rem)/.9 Bebas Neue,sans-serif}
+.track-loading-caption strong{white-space:nowrap;font:400 clamp(1.5rem,4vw,3.2rem)/.9 Bebas Neue,sans-serif}
+.track-loading-caption strong span{color:#ff5a52;margin-left:.15em;font-size:.62em}
+.track-loading-bar{background:#ffffff38;height:4px;overflow:hidden}
+.track-loading-bar div{background:#e10600;height:100%;transition:width .26s ease-out}
+.track-loading-foot{color:#d5dbe1;align-items:start;min-height:3rem;font-size:clamp(.75rem,1.5vw,1rem)}
+.track-loading-foot aside{text-align:right;width:min(45%,22rem)}
+.track-loading-foot aside span{margin-bottom:.2rem;display:block}
+@media (prefers-reduced-motion:reduce){.track-loading-bar div{transition:none}
+}
+.track-notice{z-index:420;color:#fff;background:#120000;border:1px solid #555;padding:.7rem 1rem;position:fixed;top:1rem;left:50%;transform:translate(-50%);box-shadow:0 3px 18px #000a}
+.track-notice button{color:#e10600;margin-left:.5rem;text-decoration:underline}
+.track-loading{background:radial-gradient(circle at 70% 20%,#3a0000 0%,#000 60%)}
+.track-loading-bar{background:#ffffff1f;box-shadow:0 0 0 1px #e1060055}
+.track-loading-bar div{background:linear-gradient(90deg,#8b0000,#e10600,#ff2a1f);box-shadow:0 0 12px #e10600}
+.track-loading-caption h1,.track-loading-brand{color:#fff;text-shadow:0 0 18px #e1060066}
+.studio-intro-actions.studio-intro-start{pointer-events:none;justify-content:center;align-items:center;inset:0}
+.studio-intro-start button{pointer-events:auto;letter-spacing:.12em;text-transform:uppercase;border-color:#ff405b;min-width:144px;font:400 1.35rem Bebas Neue,Barlow,sans-serif}
+html,body{background:#000;min-height:100%;margin:0}
