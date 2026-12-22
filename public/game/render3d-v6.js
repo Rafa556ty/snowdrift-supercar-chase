@@ -106,6 +106,7 @@ import {
 import {
     applyCarCustom as it
 } from "./car-paint-v6.js";
+import { Winter, snowify, drawSnowGround, paintRoadSnow } from "./winter-v1.js";
 import {
     fetchGlb as at,
     i as ot,
@@ -1239,7 +1240,7 @@ function _n(e, t) {
             roughness: .94,
             side: 2
         }),
-        i = [pn(), mn()].map(i => {
+        i = (snowify(n, { lo: .45, hi: .8, freq: 3 }), snowify(r, { lo: .2, hi: .62, freq: 1.9, spread: .55, frost: .55 }), [pn(), mn()]).map(i => {
             let a = new O(i.trunk, n, t),
                 o = new O(i.foliage, r, t);
             for (let e of [a, o]) e.frustumCulled = !1, e.count = 0, e.castShadow = !0, e.instanceMatrix.setUsage(s);
@@ -1391,7 +1392,7 @@ function wn(e, t) {
                 roughness: r.roughness,
                 metalness: r.metalness
             });
-            Cn(s);
+            Cn(s), snowify(s, { lo: .55, hi: .85, freq: 4, spread: .2 });
             let c = new O(n, s, t * 2);
             return c.frustumCulled = !1, c.count = 0, c.castShadow = c.receiveShadow = !0, e.add(c), {
                 mesh: c,
@@ -1426,7 +1427,7 @@ function wn(e, t) {
             color: 16722458,
             toneMapped: !1
         }),
-        l = i(n, a, t),
+        l = (snowify(o, { lo: .5, hi: .8, freq: 5, spread: .25 }), snowify(s, { lo: .5, hi: .8, freq: 5, spread: .25 }), i(n, a, t)),
         u = i(new R(1, 1, 1), o, t * 2),
         d = i(n, s, t * 3),
         f = i(new R(.5, .5, .5), c, t),
@@ -2693,7 +2694,8 @@ function qr(e) {
             for (let e = 0; e < Hr; e += 12) r.fillRect(t, e * a, 6, 4 * a)
         }
         r.fillStyle = `rgba(230,230,220,0.35)`;
-        for (let e = 0; e < n; e += 14) r.fillRect(zr * i - 22, e, 12, 6), r.fillRect(916.9714285714285, e, 12, 6)
+        for (let e = 0; e < n; e += 14) r.fillRect(zr * i - 22, e, 12, 6), r.fillRect(916.9714285714285, e, 12, 6);
+        paintRoadSnow(r, t, n, i, zr, Rr, Br)
     })
 }
 
@@ -2712,6 +2714,7 @@ function Jr() {
             }
         }
         Kr(e, 512, 512, 12500, [`#55564399`, `#393f2c88`, `#69634e88`, `#454838bb`], [1, 3]);
+        drawSnowGround(e, 512);
     })
 }
 
@@ -3115,9 +3118,11 @@ var Qr = {
         buildWorld() {
             let e = new I(new U(Br, Z), this.roadMat);
             e.rotation.x = -Math.PI / 2, e.position.z = -75, e.receiveShadow = !0, this.scene.add(e);
+            this.winter = new Winter(this.scene, { low: this.low, clip: this.waterClip, length: Z });
+            this.winter.shoulderTex.repeat.set(1, Z / 8);
             let t = new M({
-                    color: 0x9d998a,
-                    map: this.grassTex,
+                    color: 0xffffff,
+                    map: this.winter.shoulderTex,
                     envMapIntensity: .20,
                     roughness: 1,
                     clippingPlanes: this.waterClip,
@@ -3900,6 +3905,7 @@ var Qr = {
                 }
             }
             this.updateParticles(e, s, l), this.updateRain(f, i, e.player.speed, p), this.camX = $(this.camX, y, 1 - Math.exp(-6 * i));
+            try { this.winter?.update(this, e, i, u, g, y, this.playerWheels) } catch (err) { this.winterErr || (this.winterErr = !0, console.error(`winter`, err)) }
             let C = Math.min(1, e.player.speed / 340),
                 T = e.gas && e.player.speed < 345 ? e.boostActive ? 1 : .7 : 0;
             this.camPull = $(this.camPull, T, 1 - Math.exp(-(T > this.camPull ? 1.6 : 2.4) * i));
@@ -4054,7 +4060,8 @@ var Qr = {
             }
             this.lampPoles.count = f, this.lampHeads.count = this.lampPools.count = _, this.lampPoles.instanceMatrix.needsUpdate = this.lampHeads.instanceMatrix.needsUpdate = this.lampPools.instanceMatrix.needsUpdate = !0;
             let v = Math.max(0, (n - .25) / .75);
-            this.lampHeadMat.emissiveIntensity = v * 4, this.lampPoolMat.opacity = v * .55
+            this.lampHeadMat.emissiveIntensity = v * 4, this.lampPoolMat.opacity = v * .55;
+            this.winter?.layout(t, n, d, de, this.low ? 120 : Vr, X)
         }
         updateFlames(e, t) {
             let n = 0,

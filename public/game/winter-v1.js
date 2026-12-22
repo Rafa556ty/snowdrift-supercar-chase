@@ -547,7 +547,7 @@ void main() {
         this.lastPz = pz;
 
         // look: overcast, hazy snow light
-        if (tunnel <= .05) R.scene.background = R.sky;
+        if (tunnel <= .05) { const k = R.sky, l = (k.r + k.g + k.b) / 3; _c.setRGB(l * 1.04 + .02, l * 1.07 + .02, l * 1.12 + .03); k.lerp(_c, .8); R.fog.color.lerp(_c, .8); R.scene.background = k; }
         R.fog.near = Math.min(R.fog.near, 42); R.fog.far = Math.min(R.fog.far, 215);
         R.sun.intensity *= .72;
         this.shoulderTex.offset.y = R.grassTex.offset.y;
