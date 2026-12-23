@@ -389,13 +389,14 @@ void main() {
             sh.vertexShader = `varying vec3 vDirtP;\n` + sh.vertexShader.replace(`#include <begin_vertex>`, `#include <begin_vertex>\n  vDirtP = position * ${scale.toFixed(4)};`);
             sh.fragmentShader = `varying vec3 vDirtP;\nuniform float uSnowDirt;\n${NOISE_GLSL}` + sh.fragmentShader
                 .replace(`#include <color_fragment>`, `#include <color_fragment>
-  float dtN = snNoise(vDirtP * 11.0) * 0.6 + snNoise(vDirtP * 34.0) * 0.4;
-  float dtA = smoothstep(1.02 - uSnowDirt * 0.9, 1.12 - uSnowDirt * 0.62, dtN + 0.18) * step(0.004, uSnowDirt);
-  diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.52, 0.54, 0.56), vec3(0.93, 0.95, 0.98), snNoise(vDirtP * 19.0)), dtA);`)
+  float dtN = snNoise(vDirtP * 9.0) * 0.55 + snNoise(vDirtP * 27.0) * 0.3 + snNoise(vDirtP * 70.0) * 0.15;
+  float dtC = 0.82 - uSnowDirt * 0.26;
+  float dtA = smoothstep(dtC - 0.05, dtC + 0.07, dtN) * step(0.004, uSnowDirt) * 0.9;
+  diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.40, 0.41, 0.42), vec3(0.84, 0.86, 0.89), snNoise(vDirtP * 40.0)), dtA);`)
                 .replace(`#include <roughnessmap_fragment>`, `#include <roughnessmap_fragment>\n  roughnessFactor = mix(roughnessFactor, 0.92, dtA);`)
                 .replace(`#include <metalnessmap_fragment>`, `#include <metalnessmap_fragment>\n  metalnessFactor = mix(metalnessFactor, 0.0, dtA);`);
         };
-        m.customProgramCacheKey = () => (prevKey ? prevKey.call(src) : ``) + `|wheel-dirt:${scale.toFixed(3)}`;
+        m.customProgramCacheKey = () => (prevKey ? prevKey.call(src) : ``) + `|wheel-dirt2:${scale.toFixed(3)}`;
         return m;
     }
     dirtyWheels(wheels) {
